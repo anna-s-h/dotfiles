@@ -5,7 +5,9 @@
     ];
 
     import = [
-      ./_hardware-configuration.nix
+      /etc/nixos/hardware-configuration.nix
     ];
+
+    networking.hostName = "solanum";
   };
 }
