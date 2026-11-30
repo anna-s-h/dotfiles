@@ -5,7 +5,7 @@
     ];
 
     import = [
-      /etc/nix/hardware-configuration.nix
+      ./_hardware-configuration.nix
     ];
   };
 }
