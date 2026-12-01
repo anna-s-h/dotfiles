@@ -1,7 +1,10 @@
+# Elysium is a modified Steam Deck. Its main purpose is booting directly into Steam and running games.
+
 { self, inputs, ... }: {
-  flake.nixosConfigurations.solanum = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.elysium = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      hostConfiguration
+      elysiumHostConfig
+      gor
       system
     ];
   };

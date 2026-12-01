@@ -1,7 +1,10 @@
+# Tempest is the most powerful desktop I have owned. It is the my main workstation and the flagship of this fleet.
+
 { self, inputs, ... }: {
-  flake.nixosConfigurations.solanum = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.tempest = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      hostConfiguration
+      tempestHostConfig
+      solanum
       system
     ];
   };
