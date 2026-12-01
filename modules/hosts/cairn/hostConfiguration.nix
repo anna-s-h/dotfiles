@@ -1,5 +1,6 @@
 {...}:{
-  flake.nixosModules.system = {pkgs, ...}: {
+  flake.nixosModules.hostConfiguration = {pkgs, ...}: {
+
     environment.systemPackages = with pkgs; [
       git
     ];
@@ -9,5 +10,6 @@
     ];
 
     networking.hostName = "solanum";
+
   };
 }
