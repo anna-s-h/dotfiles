@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd -P)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 MODULES_DIR="$SCRIPT_DIR/modules"
 TEMPLATES_DIR="$SCRIPT_DIR/_templates"
 DRY_RUN=0
@@ -51,7 +51,7 @@ valid_host_name() {
 
 module_is_defined() {
   local module="$1" file pattern
-  pattern="flake[.]nixosModules[[:space:]]*[.][[:space:]]*\${module}[[:space:]]*="
+  pattern="flake[.]nixosModules[[:space:]]*[.][[:space:]]*${module}[[:space:]]*="
   while IFS= read -r -d '' file; do
     if grep -Eq -- "$pattern" "$file"; then return 0; fi
   done < <(find "$MODULES_DIR" -type f -name '*.nix' -print0)
@@ -60,7 +60,7 @@ module_is_defined() {
 
 flake_host_is_defined() {
   local host="$1" file pattern
-  pattern="flake[.]nixosConfigurations[[:space:]]*[.][[:space:]]*\${host}[[:space:]]*="
+  pattern="flake[.]nixosConfigurations[[:space:]]*[.][[:space:]]*${host}[[:space:]]*="
   while IFS= read -r -d '' file; do
     if grep -Eq -- "$pattern" "$file"; then return 0; fi
   done < <(find "$MODULES_DIR" -type f -name '*.nix' -print0)
@@ -70,7 +70,7 @@ flake_host_is_defined() {
 show_generated_tree() {
   local root="$1" prefix="$2" file rel
   while IFS= read -r -d '' file; do
-    rel="\${file#"$root"/}"
+    rel="${file#"$root"/}"
     printf '\n--- %s/%s ---\n' "$prefix" "$rel"
     cat -- "$file"
   done < <(find "$root" -type f -print0)
@@ -81,62 +81,62 @@ create_collection() {
   local name="$1"
   shift
   local -a modules=("$@")
-  local last_index=$(( \${#modules[@]} - 1 ))
+  local last_index=$(( ${#modules[@]} - 1 ))
 
-  if [[ "\${modules[$last_index]}" == "--dry-run" ]]; then
+  if [[ "${modules[$last_index]}" == "--dry-run" ]]; then
     DRY_RUN=1
     unset "modules[$last_index]"
   fi
-  (("\${#modules[@]}" >= 1)) || fail "create-collection requires at least one module"
+  (("${#modules[@]}" >= 1)) || fail "create-collection requires at least one module"
 
   valid_nix_identifier "$name" || fail "invalid collection name '$name'"
   local collections_dir="$MODULES_DIR/collections"
   local destination="$collections_dir/$name.nix"
-  [[ ! -e "$destination" ]] || fail "collection file already exists: \${destination#"$SCRIPT_DIR"/}"
+  [[ ! -e "$destination" ]] || fail "collection file already exists: ${destination#"$SCRIPT_DIR"/}"
   module_is_defined "$name" && fail "a NixOS module named '$name' is already defined"
 
   local module line
   local i j
-  for ((i=0; i<\${#modules[@]}; i++)); do
-    module="\${modules[$i]}"
+  for ((i=0; i<${#modules[@]}; i++)); do
+    module="${modules[$i]}"
     valid_nix_identifier "$module" || fail "invalid module name '$module'"
     for ((j=0; j<i; j++)); do
-      [[ "$module" != "\${modules[$j]}" ]] || fail "module '$module' was specified more than once"
+      [[ "$module" != "${modules[$j]}" ]] || fail "module '$module' was specified more than once"
     done
     module_is_defined "$module" || fail "no flake.nixosModules.$module declaration found under modules/"
   done
 
   local module_imports=""
-  for module in "\${modules[@]}"; do
-    module_imports+="      \${module}"$'\n'
+  for module in "${modules[@]}"; do
+    module_imports+="      ${module}"$'\n'
   done
 
   if ((DRY_RUN)); then
-    TMP_PATH="$(mktemp "$SCRIPT_DIR/.dnx-\${name}.XXXXXX")"
+    TMP_PATH="$(mktemp "$SCRIPT_DIR/.dnx-${name}.XXXXXX")"
   else
     mkdir -p -- "$collections_dir"
-    TMP_PATH="$(mktemp "$collections_dir/.\${name}.XXXXXX")"
+    TMP_PATH="$(mktemp "$collections_dir/.${name}.XXXXXX")"
   fi
 
   while IFS= read -r line || [[ -n "$line" ]]; do
     if [[ "$line" == *"@MODULES@"* ]]; then
       printf '%s' "$module_imports"
     else
-      line="\${line//@NAME@/$name}"
+      line="${line//@NAME@/$name}"
       printf '%s\n' "$line"
     fi
   done < "$TEMPLATES_DIR/collection.nix" > "$TMP_PATH"
 
   if ((DRY_RUN)); then
     printf 'dnx: dry run; no files will be created.\n'
-    printf '\n--- %s ---\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf '\n--- %s ---\n' "${destination#"$SCRIPT_DIR"/}"
     cat -- "$TMP_PATH"
     rm -f -- "$TMP_PATH"
     TMP_PATH=""
   else
     mv -- "$TMP_PATH" "$destination"
     TMP_PATH=""
-    printf 'Created %s\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf 'Created %s\n' "${destination#"$SCRIPT_DIR"/}"
   fi
 }
 
@@ -151,24 +151,96 @@ create_host() {
   valid_host_name "$name" || fail "invalid host name '$name'"
   local hosts_dir="$MODULES_DIR/hosts"
   local destination="$hosts_dir/$name"
-  [[ ! -e "$destination" ]] || fail "host directory already exists: \${destination#"$SCRIPT_DIR"/}"
+  [[ ! -e "$destination" ]] || fail "host directory already exists: ${destination#"$SCRIPT_DIR"/}"
   flake_host_is_defined "$name" && fail "a NixOS configuration named '$name' is already defined"
-  module_is_defined "\${name}HostConfig" && fail "module '\${name}HostConfig' is already defined"
+  module_is_defined "${name}HostConfig" && fail "module '${name}HostConfig' is already defined"
 
-  TMP_PATH="$(mktemp -d "$hosts_dir/.\${name}.XXXXXX")"
+  TMP_PATH="$(mktemp -d "$hosts_dir/.${name}.XXXXXX")"
   sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-default.nix" > "$TMP_PATH/default.nix"
   sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-system.nix" > "$TMP_PATH/system.nix"
   cp -- "$TEMPLATES_DIR/host-hardware-configuration.nix" "$TMP_PATH/_hardware-configuration.nix"
 
   if ((DRY_RUN)); then
     printf 'dnx: dry run; no files will be created.\n'
-    show_generated_tree "$TMP_PATH" "\${destination#"$SCRIPT_DIR"/}"
+    show_generated_tree "$TMP_PATH" "${destination#"$SCRIPT_DIR"/}"
     rm -rf -- "$TMP_PATH"
     TMP_PATH=""
   else
     mv -- "$TMP_PATH" "$destination"
     TMP_PATH=""
-    printf 'Created %s/\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf 'Created %s/\n' "${destination#"$SCRIPT_DIR"/}"
+  fi
+}
+
+
+create_wrapper() {
+  (($# >= 2)) || fail "create-wrapper requires a wrapper name and nixpkgs package attribute"
+  local name="$1" package="$2"
+  shift 2
+  local unstable=0
+  while (($#)); do
+    case "$1" in
+      --unstable) unstable=1 ;;
+      --dry-run) DRY_RUN=1 ;;
+      *) fail "unknown create-wrapper option '$1'" ;;
+    esac
+    shift
+  done
+
+  valid_nix_identifier "$name" || fail "invalid wrapper name '$name'"
+  [[ "$package" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]] || fail "invalid nixpkgs package attribute '$package'"
+  local feature_dir="$MODULES_DIR/features/$name"
+  [[ ! -e "$feature_dir" ]] || fail "feature directory already exists: ${feature_dir#"$SCRIPT_DIR"/}"
+  module_is_defined "$name" && fail "module '$name' is already defined"
+
+  command -v jq >/dev/null 2>&1 || fail "jq is required to inspect flake.lock"
+  command -v nix >/dev/null 2>&1 || fail "nix is required to inspect built-in wrapper modules"
+  local wrapper_rev wrapper_modules wrapper_module=""
+  wrapper_rev="$(jq -er '.nodes.wrappers.locked.rev' "$SCRIPT_DIR/flake.lock")" || fail "could not find locked wrappers revision in flake.lock"
+  wrapper_modules="$(nix eval --json --expr "builtins.attrNames (builtins.getFlake \"github:BirdeeHub/nix-wrapper-modules/$wrapper_rev\").lib.wrapperModules" 2>/dev/null)" || fail "could not inspect wrapper modules from the locked input"
+  if jq -e --arg package "$package" 'index($package) != null' <<<"$wrapper_modules" >/dev/null; then
+    wrapper_module="$package"
+  fi
+
+  local package_set="pkgs"
+  ((unstable)) && package_set="pkgs-unstable"
+  local imports=""
+  if [[ -n "$wrapper_module" ]]; then
+    imports="      inputs.wrappers.lib.wrapperModules.$wrapper_module"
+  fi
+
+  local tmp
+  if ((DRY_RUN)); then
+    tmp="$(mktemp "$SCRIPT_DIR/.dnx-wrapper-$name.XXXXXX")"
+  else
+    mkdir -p -- "$feature_dir"
+    tmp="$(mktemp "$feature_dir/.default.XXXXXX")"
+  fi
+  TMP_PATH="$tmp"
+  sed -e "s|@NAME@|$name|g" -e "s|@PACKAGE@|$package|g" \
+      -e "s|@PACKAGE-SET@|$package_set|g" -e "s|@WRAPPER-IMPORT@|$imports|g" \
+      "$TEMPLATES_DIR/wrapper-feature.nix" > "$tmp"
+
+  if ((DRY_RUN)); then
+    printf 'dnx: dry run; no files will be created.\n'
+    printf '\n--- modules/features/%s/default.nix ---\n' "$name"
+    cat -- "$tmp"
+    rm -f -- "$tmp"
+    TMP_PATH=""
+  else
+    mv -- "$tmp" "$feature_dir/default.nix"
+    TMP_PATH=""
+    printf 'Created modules/features/%s/default.nix\n' "$name"
+    if [[ -n "$wrapper_module" ]]; then
+      printf 'Using built-in wrapper module: %s\n' "$wrapper_module"
+    else
+      printf 'No built-in wrapper module matched %s; generated a package-only wrapper.\n' "$package"
+    fi
+    if ((unstable)); then
+      printf 'Package source: nixpkgs-unstable\n'
+    else
+      printf 'Package source: nixpkgs\n'
+    fi
   fi
 }
 
@@ -178,6 +250,7 @@ main() {
     -h|--help) usage ;;
     create-collection) shift; require_repo; create_collection "$@" ;;
     create-host) shift; require_repo; create_host "$@" ;;
+    create-wrapper) shift; require_repo; create_wrapper "$@" ;;
     *) usage >&2; fail "unknown command '$1'" ;;
   esac
 }
