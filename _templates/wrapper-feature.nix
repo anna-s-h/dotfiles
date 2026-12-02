@@ -1,20 +1,41 @@
-{self, ...}:{
-  flake.wrappers.@package@ = { pkgs, ... }: let
+{ inputs, moduleWithSystem, self, ... }:
+{
+  # Replace @package@ with the wrapper output name, @nixpkgs-package@ with
+  # the package attribute it wraps, and @wrapper-module@ with the corresponding
+  # nix-wrapper-modules module name.
+  flake.wrapperPackages.@package@ = "@nixpkgs-package@";
 
-# Set up dependency linking, depending on target configuration language
-  #nixPaths = pkgs.writeText "nix_paths.lua" ''
-  #  return {
-  #    foot = "${pkgs.foot}/bin/foot",
-  #  }
-  #'';
+  flake.wrappers.@package@ = moduleWithSystem ({
+    pkgs,
+    pkgs-unstable,
+    lib,
+    ...
+  }: {
+    imports = [
+      inputs.wrappers.lib.wrapperModules.@wrapper-module@
+    ];
 
-  in {
-  # Set up the files to be put in the nix store, including generated ones 
-    #configFile."hyprland.lua".source = ./hyprland.lua;
-    #configFile."nix_paths.lua".source = nixPaths;
-  };
+    package = pkgs.@nixpkgs-package@-nixpkgs;
 
-  flake.overlays.default = final: prev: {
-    @package@ = (self.wrapperModules.@package@.apply { pkgs = prev; }).wrapper;
-  };
+    # Generated language-specific dependency files can use planned wrapper
+    # executable paths without adding derivation-to-derivation dependencies.
+    #
+    # luaPaths = self.wrapperLib.luaExecutables pkgs {
+    #   solanoid = "solanoid";
+    #   hyprland = "hyprland";
+    # };
+    #
+    # For a wrapper module that accepts config files:
+    # configFile."nix-paths.lua".source = luaPaths;
+  });
+
+  flake.nixosModules.@package@ = moduleWithSystem ({ self', ... }: {
+    nixpkgs.overlays = [
+      self.overlays.wrapper-dependencies
+    ];
+
+    environment.systemPackages = [
+      self'.packages.@package@
+    ];
+  });
 }
