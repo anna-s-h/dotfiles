@@ -39,7 +39,7 @@
           # These are plain output-path strings, not derivation references.
           # Keeping their string context empty is what permits mutually
           # referring generated config files without creating a build cycle.
-          "${wrapper.wrapperPaths.placeholder}${wrapper.wrapperPaths.relPath}";
+          wrapper.wrapperPaths.placeholder;
 
         luaExecutables = pkgs: executables:
           pkgs.writeText "nix-wrapper-paths.lua" ''
