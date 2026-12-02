@@ -6,6 +6,7 @@
       tempestHostConfig
       solanum
       system
+      zsh
     ];
   };
 }
