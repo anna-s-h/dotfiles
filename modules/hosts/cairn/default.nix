@@ -1,10 +1,9 @@
-# Cairn is a liveUSB with persistent storage - It is primarily an installation, management, and recovery tool,
-# but it also works as a convenient and portable minimal host.
-
+# Cairn is a portable liveUSB, installation, management, and recovery host.
 { self, inputs, ... }: {
   flake.nixosConfigurations.cairn = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       cairnHostConfig
+      cairnImpermanence
       system
     ];
   };
