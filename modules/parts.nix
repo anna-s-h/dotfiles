@@ -1,4 +1,7 @@
-{
+{ inputs, ... }: {
+  imports = [
+    inputs.wrappers.flakeModules.wrappers
+  ];
   config = {
     systems = [
       "x86_64-linux"

@@ -1,14 +1,16 @@
 { inputs, moduleWithSystem, self, ... }: {
-  flake.wrappers.zsh = moduleWithSystem ({ pkgs, pkgs-unstable, lib, ... }: {
+  flake.wrappers.zsh = moduleWithSystem ({ pkgs, pkgs-unstable, ... }: {
     imports = [ inputs.wrappers.lib.wrapperModules.zsh ];
 
     zshAliases = {
-      some = lib.getExe pkgs-unstable.vim;
-      ff = lib.getExe pkgs.fastfetch;
-      cat = lib.getExe pkgs.bat;
+      some = pkgs.lib.getExe pkgs-unstable.vim;
+      ff = pkgs.lib.getExe pkgs.fastfetch;
+      cat = pkgs.lib.getExe pkgs.bat;
     };
 
-    zshrc.content = builtins.readFile ./p10k.zsh;
+    zshrc.content = 
+    "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme\n"
+    + builtins.readFile ./p10k.zsh;
   });
 
   flake.nixosModules.zsh = moduleWithSystem ({ self', ... }: {

@@ -6,6 +6,7 @@
     modules = with self.nixosModules; [
       cairnHostConfig
       system
+      zsh
     ];
   };
 }

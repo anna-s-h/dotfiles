@@ -1,0 +1,7 @@
+generate liveUSB
+add utils for making wrappers
+  templater
+  suggestExplicitUse
+impermenance
+feature completeness
+complexity reduction

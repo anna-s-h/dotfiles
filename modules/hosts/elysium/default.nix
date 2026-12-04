@@ -5,7 +5,7 @@
     modules = with self.nixosModules; [
       elysiumHostConfig
       gor
-      system
+      desktop
     ];
   };
 }

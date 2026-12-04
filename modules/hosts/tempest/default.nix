@@ -5,8 +5,8 @@
     modules = with self.nixosModules; [
       tempestHostConfig
       solanum
-      system
       zsh
+      desktop
     ];
   };
 }
