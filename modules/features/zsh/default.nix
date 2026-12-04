@@ -1,39 +1,19 @@
-{
-  inputs,
-  moduleWithSystem,
-  ...
-}: {
-  flake.nixosModules.zsh = moduleWithSystem ({
-    pkgs,
-    self',
-    ...
-  }: {
-    nixpkgs.overlays = [
-      (final: prev: {
-        zsh = self'.packages.zsh;
-      })
-    ];
+{ inputs, moduleWithSystem, self, ... }: {
+  flake.wrappers.zsh = moduleWithSystem ({ pkgs, pkgs-unstable, lib, ... }: {
+    imports = [ inputs.wrappers.lib.wrapperModules.zsh ];
 
-    programs.zsh = {
-      enable = true;
+    zshAliases = {
+      some = lib.getExe pkgs-unstable.vim;
+      ff = lib.getExe pkgs.fastfetch;
+      cat = lib.getExe pkgs.bat;
     };
+
+    zshrc.content = builtins.readFile ./p10k.zsh;
   });
-  perSystem = {
-    pkgs,
-    pkgs-unstable,
-    lib,
-    ...
-  }: {
-    packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
-      inherit pkgs;
-      zshAliases = {
-        some = lib.getExe pkgs-unstable.vim;
-        ff = lib.getExe pkgs.fastfetch;
-        cat = lib.getExe pkgs.bat;
-      };
-      zshrc.content = ''
-        export SOME=some
-      '';
-    };
-  };
+
+  flake.nixosModules.zsh = moduleWithSystem ({ self', ... }: {
+    programs.zsh.enable = true;
+    users.defaultUserShell = self'.packages.zsh;
+  });
+
 }
