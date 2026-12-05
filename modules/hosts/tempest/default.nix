@@ -5,9 +5,10 @@
     modules = with self.nixosModules; [
       tempestHostConfig
       tempestDisks
+      hugePage
+      desktop
       solanum
       zsh
-      desktop
     ];
   };
 }

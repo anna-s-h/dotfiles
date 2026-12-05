@@ -1,5 +1,5 @@
 {...}:{
-  flake.nixosModules.solanum = {...}: {
+  flake.nixosModules.hugePage = {...}: {
 
     boot.kernel.sysfs = {
       kernel.mm.transparent_hugepage = {

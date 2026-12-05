@@ -17,11 +17,12 @@
       type = "disk";
       content.type = "gpt";
       content.partitions = {
-        boot = {
-          name = "boot";
-          size = "1M";
-          type = "EF02";
-        };
+        # needed if I want to support legacy/BIOS:
+        #boot = {
+        #  name = "boot";
+        #  size = "1M";
+        #  type = "EF02";
+        #};
         esp = {
           name = "ESP";
           size = "1G";

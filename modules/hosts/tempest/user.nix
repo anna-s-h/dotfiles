@@ -4,7 +4,6 @@
       isNormalUser = true;
       initialPassword = "password";
       extraGroups = [
-        "root"
         "wheel"
       ];
     };
