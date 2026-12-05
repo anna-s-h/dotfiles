@@ -1,0 +1,21 @@
+{...}:{
+  flake.nixosModules.networking = {...}: {
+
+    networking = {
+      networkmanager = {
+        enable = true;
+        dns = "systemd-resolved";
+      };
+      nameservers = [
+        "8.8.8.8#dns.google"
+        "8.8.4.4#dns.google"
+        "2001:4860:4860::8888#dns.google"
+        "2001:4860:4860::8844#dns.google"
+      ];
+      firewall.enable = false;
+    };
+    systemd.services.NetworkManager-wait-online.enable = false;
+    services.resolved.enable = true;
+
+  };
+}

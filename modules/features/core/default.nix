@@ -1,5 +1,5 @@
 { self, ... }:{
-  flake.nixosModules.system = { ... }: let
+  flake.nixosModules.core = { ... }: let
 
   modules = with self.nixosModules; [
     bootloader
@@ -8,5 +8,9 @@
 
   in {
     imports = modules;
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 }

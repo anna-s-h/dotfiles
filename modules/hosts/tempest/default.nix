@@ -4,6 +4,7 @@
   flake.nixosConfigurations.tempest = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       tempestHostConfig
+      tempestDisks
       solanum
       zsh
       desktop

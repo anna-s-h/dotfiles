@@ -7,9 +7,14 @@
 
     imports = [
       ./_hardware-configuration.nix
+      # generate with:
+      # nixos-generate-config --no-filesystems --flake --dir .
     ];
 
-    networking.hostName = "tempest";
+    time.timeZone = "America/New_York";
 
+    networking.hostName = "tempest";
+    system.stateVersion = "26.05";
+    fileSystems."/nix".neededForBoot = true;
   };
 }

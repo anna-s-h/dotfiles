@@ -3,15 +3,15 @@
 
     nixpkgs.hostPlatform = "x86_64-linux";
 
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    #boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
+    #boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
 
-    boot.loader.grub.efiSupport = true;
-    boot.loader.grub.efiInstallAsRemovable = true;
-    boot.loader.grub.device = "nodev";
+    #boot.loader.grub.efiSupport = true;
+    #boot.loader.grub.efiInstallAsRemovable = true;
+    #boot.loader.grub.device = "nodev";
 
-    hardware.enableAllFirmware = true;
+    #hardware.enableAllFirmware = true;
 
     boot.initrd.availableKernelModules = [
       "ahci"
