@@ -1,7 +1,7 @@
 {...}:{
   flake.nixosModules.tempestDisks = {...}: {
     # Apply with:
-    # sudo nix --extra-experimental-features "nix-command flakes" run 'github:nix-community/disko/latest#disko-install' -- --flake .#nixos --disk main /dev/USEREALDISKNAME
+    # sudo nix --extra-experimental-features "nix-command flakes" run 'github:nix-community/disko/latest#disko-install' -- --flake .#tempest --disk main /dev/USEREALDISKNAME
 
     disko.devices.nodev = {
       "/" = {
@@ -13,7 +13,7 @@
       };
     };
     disko.devices.disk.main = {
-      device = "/dev/nvme"; #fix!!
+      device = "/dev/nvme0n1";
       type = "disk";
       content.type = "gpt";
       content.partitions = {
@@ -31,6 +31,7 @@
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
+            mountOptions = [ "umask=0077" ];
           };
         };
         #swap = {};

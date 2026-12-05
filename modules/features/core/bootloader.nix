@@ -5,10 +5,7 @@
       loader = {
         timeout = 1;
         efi.canTouchEfiVariables = true;
-        grub = {
-          efiSupport = true;
-          device = "nodev";
-        };
+        systemd-boot.enable = true;
       };
       kernelPackages = pkgs.linuxPackages_latest;
     };

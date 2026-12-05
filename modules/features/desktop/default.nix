@@ -17,7 +17,7 @@
 
     services.displayManager.sddm = {
       enable = true;
-      wayland.enable = false; 
+      wayland.enable = true;
     };
 
     hardware.graphics.enable = true;

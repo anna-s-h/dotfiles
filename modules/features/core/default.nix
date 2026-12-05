@@ -1,10 +1,13 @@
-{ self, ... }:{
+{ inputs, self, ... }:{
   flake.nixosModules.core = { ... }: let
 
-  modules = with self.nixosModules; [
+  modules = (with self.nixosModules; [
     bootloader
     sheogorath
     preservation
+  ]) ++ [
+    inputs.disko.nixosModules.disko
+    inputs.preservation.nixosModules.preservation
   ];
 
   in {

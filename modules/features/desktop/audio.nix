@@ -1,5 +1,5 @@
 {...}:{
-  flake.nixosModules.networking = {...}: {
+  flake.nixosModules.audio = {...}: {
 
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
