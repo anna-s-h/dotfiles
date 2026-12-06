@@ -1,5 +1,5 @@
 { inputs, moduleWithSystem, self, ... }: {
-  flake.wrappers.hyprland = moduleWithSystem ({ pkgs, pkgs-unstable, ... }: {
+  flake.wrappers.hyprland = moduleWithSystem ({ pkgs, self', pkgs-unstable, ... }: {
     imports = [ inputs.wrappers.lib.wrapperModules.hyprland ];
 
     lua.dirs = [ ./. ];
@@ -13,6 +13,8 @@
         playerctl = "${pkgs.lib.getExe pkgs.playerctl}";
         wpctl = "${pkgs.lib.getExe' pkgs.wireplumber "wpctl"}";
         hypridle = "${pkgs.lib.getExe pkgs.hypridle}";
+        obsidian = "${pkgs.lib.getExe pkgs.obsidian}";
+        screenshot = "${pkgs.lib.getExe self'.packages.screenshot}";
       }
 
       dofile("${./hyprland.lua}")
