@@ -13,7 +13,7 @@
     imports = modules;
 
     environment.systemPackages = with pkgs; [
-      
+      pkgs.xdg-user-dirs
     ];
 
     services.displayManager.sddm = {
@@ -25,6 +25,17 @@
     hardware.graphics.enable = true;
     hardware.bluetooth.enable = true;
     services.printing.enable = true;
+
+    environment.etc."xdg/user-dirs.defaults".text = ''
+      DESKTOP=desktop
+      DOWNLOAD=downloads
+      TEMPLATES=templates
+      PUBLICSHARE=public
+      DOCUMENTS=documents
+      MUSIC=music
+      PICTURES=pictures
+      VIDEOS=videos
+    '';
 
   });
 }
