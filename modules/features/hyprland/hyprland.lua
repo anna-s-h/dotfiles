@@ -38,7 +38,7 @@ hl.config({
     input = {
         float_switch_override_focus = 0,
         follow_mouse = 2,
-        kb_file = "/home/solanum/dotfiles/modules/nixos/keymap.xkb",
+        --kb_file = nix.xkbFile, 
     },
     misc = {
         enable_anr_dialog = false,
@@ -50,10 +50,10 @@ hl.config({
 hl.on("hyprland.start", function()
     --hl.exec_cmd("/nix/store/ai8mmqghspvnhv2jz12pfg6b6dqmg3b3-dbus-1.16.2/bin/dbus-update-activation-environment --systemd --all && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
     --hl.exec_cmd("bash ~/dotfiles/startup.sh")
-    hl.exec_cmd(terminal, { workspace = "special:term silent" })
+    hl.exec_cmd(nix.terminal, { workspace = "special:term silent" })
     --hl.exec_cmd("kdeconnect-app", { workspace = "special:hidden silent" })
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("solanoid")
+    hl.exec_cmd(nix.hypridle)
+    --hl.exec_cmd("solanoid")
 end)
 
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
