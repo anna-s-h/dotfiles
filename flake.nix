@@ -10,6 +10,7 @@
     wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
     preservation.url = "github:nix-community/preservation";
     disko.url = "github:nix-community/disko";
+    nix-strix-halo.url = "github:hellas-ai/nix-strix-halo";
 
     #hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     #hyprland-plugins = {
