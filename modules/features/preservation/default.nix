@@ -16,7 +16,6 @@
           "/var/lib/bluetooth"
           "/etc/NetworkManager/system-connections"
           "/tmp"
-          "/home" # TODO: Remove!
         ];
 
       };

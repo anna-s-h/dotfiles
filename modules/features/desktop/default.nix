@@ -23,6 +23,7 @@
     };
 
     hardware.graphics.enable = true;
+    hardware.graphics.enable32Bit = true;
     hardware.bluetooth.enable = true;
     services.printing.enable = true;
 
