@@ -5,7 +5,7 @@
   flake.nixosConfigurations.cairn = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       cairnHostConfig
-      system
+      core
       zsh
     ];
   };

@@ -3,42 +3,5 @@ add utils for making wrappers
   templater
   suggestExplicitUse
 impermenance
+feature completeness
 complexity reduction
-
-feature completeness:
-  - dendritic feature parity
-	- keyboard
-	- monitors per system with fallback
-	- yazi
-	- lowercase userdirs
-	- encrypt drives
-	- nh (update helper)
-	- firefox
-		- consider switching to zen
-	- desktop portals
-	- steam
-	- samba
-	- nas link
-	- theming
-		- fonts (nerdfont especially)
-		- cursor pkg
-		- colors module
-			- use more than before
-	- consider using hyprland input through flake
-	- btd700 tool to pair
-	- rofi
-		- remove rofi
-	- finish configuring zsh
-		- history path
-		- aliases
-		- completion/suggestion/highlight
-	- terminal emulator
-		- idk still between foot, kitty, wezterm...
-	- direnv
-	- atuin
-	- solanoid
-	- music stuff
-	- hypridle
-	- other programs from old solanum.home.packages
-	- remove uwsm
-	- fix or replace sddm (missing cursor, invisible popup)

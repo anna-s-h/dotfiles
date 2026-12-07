@@ -1,5 +1,7 @@
-{...}:{
-  flake.nixosModules.tempestDisks = {...}: {
+{ inputs, ... }: {
+  flake.nixosModules.tempestDisks = { ... }: {
+    imports = [ inputs.disko.nixosModules.disko ];
+
     # Apply with:
     # sudo nix --extra-experimental-features "nix-command flakes" run 'github:nix-community/disko/latest#disko-install' -- --flake .#tempest --disk main /dev/USEREALDISKNAME
 
@@ -13,6 +15,7 @@
       };
     };
     disko.devices.disk.main = {
+      # MS-S1 MAX has two M.2 slots (PCIe 4.0 x4 and x1): use the x4 one, ideally by /dev/disk/by-id
       device = "/dev/nvme0n1";
       type = "disk";
       content.type = "gpt";
@@ -43,11 +46,11 @@
             extraArgs = [ "-f" ];
             subvolumes = {
               "/persist" = {
-                mountOptions = [ "subvol=persist" "noatime" ];
+                mountOptions = [ "subvol=persist" "compress=zstd" "noatime" ];
                 mountpoint = "/persist";
               };
               "/nix" = {
-                mountOptions = [ "subvol=nix" "noatime" ];
+                mountOptions = [ "subvol=nix" "compress=zstd" "noatime" ];
                 mountpoint = "/nix";
               };
             };

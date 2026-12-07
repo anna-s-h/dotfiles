@@ -1,5 +1,12 @@
+-- ════════════════════════════════════════════════════════════════════
+-- Hyprland main config (Lua). `nix` is set by modules/features/hyprland/default.nix
+-- ════════════════════════════════════════════════════════════════════
+
+-- ── Modules ─────────────────────────────────────────────────────────
 require("binds")
 require("animations")
+
+-- ── General look and behaviour ──────────────────────────────────────
 
 hl.config({
     animations = {
@@ -13,7 +20,7 @@ hl.config({
             special = true,
         },
         shadow = {
-            color = 0xee001a1a,
+            color = nix.colors.shadow, -- CHANGED: palette (was 0xee001a1a)
             color_inactive = 0x00000000,
             enabled = true,
             range = 12,
@@ -28,8 +35,8 @@ hl.config({
         allow_tearing = false,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border = { colors = { nix.colors.active1, nix.colors.active2 }, angle = 45 }, -- CHANGED: palette
+            inactive_border = nix.colors.inactive, -- CHANGED: palette
         },
         gaps_in = 4,
         gaps_out = 8,
@@ -47,103 +54,34 @@ hl.config({
     },
 })
 
+-- ── Autostart ───────────────────────────────────────────────────────
 hl.on("hyprland.start", function()
     --hl.exec_cmd("/nix/store/ai8mmqghspvnhv2jz12pfg6b6dqmg3b3-dbus-1.16.2/bin/dbus-update-activation-environment --systemd --all && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
     --hl.exec_cmd("bash ~/dotfiles/startup.sh")
     hl.exec_cmd(nix.terminal, { workspace = "special:term silent" })
     --hl.exec_cmd("kdeconnect-app", { workspace = "special:hidden silent" })
-    hl.exec_cmd(nix.hypridle)
+    hl.exec_cmd(nix.hypridle) -- CHANGED: runs with a generated config (lock 10 min, screens off 15 min)
+    -- NEW (old-build import):
+    hl.exec_cmd(nix.quickshell)  -- notifications + clock popup (/etc/xdg/quickshell/default)
+    hl.exec_cmd(nix.clipWatch)   -- clipboard history for SUPER+MOD5+P
+    hl.exec_cmd(nix.keepassxc, { workspace = "special:passwords silent" }) -- SUPER+P shows it
     --hl.exec_cmd("solanoid")
 end)
 
+-- ── Cursor ── CHANGED: the package is now installed by the theme feature
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
+hl.env("HYPRCURSOR_SIZE", "24")
 
+-- ── Monitors ────────────────────────────────────────────────────────
+-- NEW (backlog "monitors per system with fallback"):
+-- 1. fallback: any monitor without its own rule gets its preferred mode, auto position and scale
 hl.monitor({
-    output = "HDMI-A-1",
+    output = "",
     mode = "preferred",
     position = "auto",
-    scale = "1",
+    scale = "auto",
 })
 
-hl.monitor({
-    output = "DP-1",
-    mode = "preferred",
-    position = "auto-left",
-    scale = "1",
-    transform = 1,
-})
-
-hl.monitor({
-    output = "DP-2",
-    mode = "1920x1080@119.88Hz",
-    position = "auto-up",
-    scale = "1.333",
-})
-
---hl.monitor({
---    output = "DP-2",
-    --mode = "preferred",
-    --position = "auto-up",
-    --scale = "2",
---})
-
-hl.workspace_rule({
-    workspace = "1",
-    persistent = true,
-    monitor = "DP-1",
-})
-
-hl.workspace_rule({
-    workspace = "2",
-    persistent = true,
-    monitor = "DP-1",
-})
-
-hl.workspace_rule({
-    workspace = "3",
-    persistent = true,
-    monitor = "DP-1",
-})
-
-hl.workspace_rule({
-    workspace = "4",
-    persistent = true,
-    monitor = "DP-1",
-})
-
-hl.workspace_rule({
-    workspace = "5",
-    persistent = true,
-    monitor = "DP-1",
-})
-
-hl.workspace_rule({
-    workspace = "6",
-    persistent = true,
-    monitor = "HDMI-A-1",
-})
-
-hl.workspace_rule({
-    workspace = "7",
-    persistent = true,
-    monitor = "HDMI-A-1",
-})
-
-hl.workspace_rule({
-    workspace = "8",
-    persistent = true,
-    monitor = "HDMI-A-1",
-})
-
-hl.workspace_rule({
-    workspace = "9",
-    persistent = true,
-    monitor = "HDMI-A-1",
-})
-
-hl.workspace_rule({
-    workspace = "10",
-    persistent = true,
-    monitor = "HDMI-A-1",
-})
-
+-- 2. per-host rules: each host writes /etc/hypr/monitors.lua (see its system.nix).
+--    pcall: without the file (or during the build-time config check) the fallback is used.
+pcall(dofile, "/etc/hypr/monitors.lua")

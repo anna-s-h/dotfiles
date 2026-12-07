@@ -1,0 +1,95 @@
+# ══════════════════════════════════════════════════════════════════════
+# Feature: llm — every NPU and LLM runtime for Strix Halo (gfx1151 GPU + XDNA2 NPU)
+# NEW. Import `llm` next to `msS1Max`.
+#
+# The heavy packages come from nix-strix-halo's own flake outputs (built against
+# its own nixpkgs), not from its overlay applied to our 26.05 nixpkgs. That way
+# they match cache.hellas.ai and download instead of compiling for hours.
+# ══════════════════════════════════════════════════════════════════════
+{ inputs, moduleWithSystem, ... }: {
+  flake.nixosModules.llm = moduleWithSystem ({ inputs', ... }: { lib, pkgs, ... }:
+    let
+      sh = inputs'.nix-strix-halo.packages;
+
+      # Several llama.cpp builds ship the same binary names (llama-server, llama-cli…).
+      # This gives one build's binaries a suffix so both stay usable: llama-server-rocm.
+      suffixBins = suffix: pkg: pkgs.runCommand "${pkg.pname or pkg.name}-${suffix}-bins" { } ''
+        mkdir -p $out/bin
+        for f in ${pkg}/bin/*; do ln -s "$f" "$out/bin/$(basename "$f")-${suffix}"; done
+      '';
+    in {
+
+      # ── nix-strix-halo modules ───────────────────────────────────────
+      # (default + tuning are imported by msS1Max; import each module only once)
+      imports = [
+        inputs.nix-strix-halo.nixosModules.fastflowlm   # NPU server + iommu=pt
+        inputs.nix-strix-halo.nixosModules.rpc-server   # llama.cpp RPC workers (multi-box)
+        inputs.nix-strix-halo.nixosModules.npu-exporter # NPU Prometheus metrics
+        inputs.nix-strix-halo.nixosModules.smu-exporter # GPU/SoC power Prometheus metrics
+      ];
+
+      # ── Binary cache for the packages below ──────────────────────────
+      # Third-party cache: you trust hellas.ai's signing key for these builds.
+      # Without it everything still works, but vLLM/SGLang/TheRock build from source.
+      nix.settings = {
+        extra-substituters = [ "https://cache.hellas.ai" ];
+        extra-trusted-public-keys = [ "cache.hellas.ai-1:PYolh95U/Ms5fKE+NQTcNZUHyEv4QikaNocg9I9iy0g=" ];
+      };
+
+      # ── Runtimes and tools (on PATH) ─────────────────────────────────
+      environment.systemPackages = [
+        # LLM inference on the GPU
+        sh.llama-cpp-vulkan                    # llama-server, llama-cli… (Vulkan: best token speed on gfx1151)
+        (suffixBins "rocm" sh.llama-cpp-rocm)  # llama-server-rocm, llama-cli-rocm… (HIP/ROCm)
+        sh.vllm-rocm                           # vLLM, OpenAI-compatible server
+        sh.sglang-rocm                         # SGLang
+        sh.mlx-rocm                            # MLX with the ROCm backend
+        sh.ds4-rocm                            # DwarfStar 4 (HIP)
+        # ROCm 10 SDK and Python ML stack (TheRock)
+        sh.therock-rocm                        # hipcc, rocminfo, rocBLAS…
+        sh.therock-python                      # python with ROCm torch/triton (comes first, so `python` is this one)
+        sh.therock-amdsmi                      # amd-smi
+        # NPU (XDNA2)
+        sh.fastflowlm                          # `flm`: LLMs on the NPU
+        sh.xrt-amdxdna                         # XRT runtime + amdxdna plugin (`xrt-smi`)
+        sh.mlir-aie-env                        # IRON / MLIR-AIE: write your own NPU kernels
+        # Monitoring
+        sh.amdtop                              # CPU + GPU + NPU in one TUI
+      ];
+
+      # ── Services ─────────────────────────────────────────────────────
+      services = {
+        # Ollama on the GPU. Local only (127.0.0.1:11434); models download on `ollama pull`.
+        ollama = {
+          enable = true;
+          package = pkgs.ollama-rocm;
+          rocmOverrideGfx = "11.5.1";
+        };
+
+        # Web chat UI for Ollama/OpenAI servers. Off: it's a large closure. Enable to
+        # get http://127.0.0.1:8080 (set OLLAMA_BASE_URL in its environment if needed).
+        open-webui.enable = lib.mkDefault false;
+
+        # FastFlowLM NPU server (OpenAI API on 127.0.0.1:52625). Off until a model is
+        # pulled: `sudo -u fastflowlm env FLM_MODEL_PATH=/models/flm flm pull llama3.2:1b`
+        fastflowlm.enable = lib.mkDefault false;
+
+        # Metrics exporters (need a node exporter / Prometheus to be useful)
+        strix-halo.npu-exporter.enable = lib.mkDefault false;
+        strix-halo.smu-exporter.enable = lib.mkDefault false;
+
+        # llama.cpp RPC worker, to split big models across several boxes:
+        # llama-cpp-rpc-servers.gpu0 = { enable = true; host = "0.0.0.0"; port = 50052; };
+      };
+
+      # Clustering over USB4 (RDMA). Off; see nix-strix-halo thunderbolt-ibverbs.
+      hardware.thunderbolt-ibverbs.enable = lib.mkDefault false;
+
+      # ── Model storage ────────────────────────────────────────────────
+      # /models is shared by the render group (GPU/NPU users) and FastFlowLM.
+      systemd.tmpfiles.settings."10-models" = {
+        "/models".d = { user = "root"; group = "render"; mode = "2775"; };
+        "/models/flm".d = { user = "root"; group = "render"; mode = "2775"; };
+      };
+    });
+}

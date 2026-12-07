@@ -1,23 +1,36 @@
-{...}:{
-  flake.nixosModules.preservation = {...}: {
+# Persistence for hosts whose / is a tmpfs. The host must define a
+# fileSystems."/persist" (or a disko mountpoint) that holds the real data.
+{ inputs, ... }: {
+  flake.nixosModules.preservation = { ... }: {
+    imports = [ inputs.preservation.nixosModules.preservation ];
+
+    # preservation needs systemd in the initrd: the default on 26.05, and the only
+    # stage 1 from 26.11 on (where setting boot.initrd.systemd.enable is an error)
     boot.tmp.cleanOnBoot = true;
+    fileSystems."/persist".neededForBoot = true;
+
+    # the machine-id is bind-mounted from /persist in the initrd, so there is
+    # nothing for systemd to commit
+    systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+
     preservation = {
       enable = true;
       preserveAt."/persist" = {
-
         files = [
           { file = "/etc/machine-id"; inInitrd = true; }
         ];
-
         directories = [
           "/var/lib/systemd/timers"
           "/var/lib/nixos"
           "/var/log"
           "/var/lib/bluetooth"
+          "/var/lib/boltd"        # authorised USB4 / Thunderbolt devices
+          "/var/lib/fwupd"
+          "/var/lib/alsa"
+          "/var/lib/upower"
+          "/var/lib/cups"
           "/etc/NetworkManager/system-connections"
-          "/tmp"
         ];
-
       };
     };
   };

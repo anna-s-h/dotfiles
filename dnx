@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd -P)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 MODULES_DIR="$SCRIPT_DIR/modules"
 TEMPLATES_DIR="$SCRIPT_DIR/_templates"
 DRY_RUN=0
@@ -51,7 +51,7 @@ valid_host_name() {
 
 module_is_defined() {
   local module="$1" file pattern
-  pattern="flake[.]nixosModules[[:space:]]*[.][[:space:]]*\${module}[[:space:]]*="
+  pattern="flake[.]nixosModules[[:space:]]*[.][[:space:]]*${module}[[:space:]]*="
   while IFS= read -r -d '' file; do
     if grep -Eq -- "$pattern" "$file"; then return 0; fi
   done < <(find "$MODULES_DIR" -type f -name '*.nix' -print0)
@@ -60,7 +60,7 @@ module_is_defined() {
 
 flake_host_is_defined() {
   local host="$1" file pattern
-  pattern="flake[.]nixosConfigurations[[:space:]]*[.][[:space:]]*\${host}[[:space:]]*="
+  pattern="flake[.]nixosConfigurations[[:space:]]*[.][[:space:]]*${host}[[:space:]]*="
   while IFS= read -r -d '' file; do
     if grep -Eq -- "$pattern" "$file"; then return 0; fi
   done < <(find "$MODULES_DIR" -type f -name '*.nix' -print0)
@@ -70,7 +70,7 @@ flake_host_is_defined() {
 show_generated_tree() {
   local root="$1" prefix="$2" file rel
   while IFS= read -r -d '' file; do
-    rel="\${file#"$root"/}"
+    rel="${file#"$root"/}"
     printf '\n--- %s/%s ---\n' "$prefix" "$rel"
     cat -- "$file"
   done < <(find "$root" -type f -print0)
@@ -81,62 +81,62 @@ create_collection() {
   local name="$1"
   shift
   local -a modules=("$@")
-  local last_index=$(( \${#modules[@]} - 1 ))
+  local last_index=$(( ${#modules[@]} - 1 ))
 
-  if [[ "\${modules[$last_index]}" == "--dry-run" ]]; then
+  if [[ "${modules[$last_index]}" == "--dry-run" ]]; then
     DRY_RUN=1
     unset "modules[$last_index]"
   fi
-  (("\${#modules[@]}" >= 1)) || fail "create-collection requires at least one module"
+  (("${#modules[@]}" >= 1)) || fail "create-collection requires at least one module"
 
   valid_nix_identifier "$name" || fail "invalid collection name '$name'"
   local collections_dir="$MODULES_DIR/collections"
   local destination="$collections_dir/$name.nix"
-  [[ ! -e "$destination" ]] || fail "collection file already exists: \${destination#"$SCRIPT_DIR"/}"
+  [[ ! -e "$destination" ]] || fail "collection file already exists: ${destination#"$SCRIPT_DIR"/}"
   module_is_defined "$name" && fail "a NixOS module named '$name' is already defined"
 
   local module line
   local i j
-  for ((i=0; i<\${#modules[@]}; i++)); do
-    module="\${modules[$i]}"
+  for ((i=0; i<${#modules[@]}; i++)); do
+    module="${modules[$i]}"
     valid_nix_identifier "$module" || fail "invalid module name '$module'"
     for ((j=0; j<i; j++)); do
-      [[ "$module" != "\${modules[$j]}" ]] || fail "module '$module' was specified more than once"
+      [[ "$module" != "${modules[$j]}" ]] || fail "module '$module' was specified more than once"
     done
     module_is_defined "$module" || fail "no flake.nixosModules.$module declaration found under modules/"
   done
 
   local module_imports=""
-  for module in "\${modules[@]}"; do
-    module_imports+="      \${module}"$'\n'
+  for module in "${modules[@]}"; do
+    module_imports+="      ${module}"$'\n'
   done
 
   if ((DRY_RUN)); then
-    TMP_PATH="$(mktemp "$SCRIPT_DIR/.dnx-\${name}.XXXXXX")"
+    TMP_PATH="$(mktemp "$SCRIPT_DIR/.dnx-${name}.XXXXXX")"
   else
     mkdir -p -- "$collections_dir"
-    TMP_PATH="$(mktemp "$collections_dir/.\${name}.XXXXXX")"
+    TMP_PATH="$(mktemp "$collections_dir/.${name}.XXXXXX")"
   fi
 
   while IFS= read -r line || [[ -n "$line" ]]; do
     if [[ "$line" == *"@MODULES@"* ]]; then
       printf '%s' "$module_imports"
     else
-      line="\${line//@NAME@/$name}"
+      line="${line//@NAME@/$name}"
       printf '%s\n' "$line"
     fi
   done < "$TEMPLATES_DIR/collection.nix" > "$TMP_PATH"
 
   if ((DRY_RUN)); then
     printf 'dnx: dry run; no files will be created.\n'
-    printf '\n--- %s ---\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf '\n--- %s ---\n' "${destination#"$SCRIPT_DIR"/}"
     cat -- "$TMP_PATH"
     rm -f -- "$TMP_PATH"
     TMP_PATH=""
   else
     mv -- "$TMP_PATH" "$destination"
     TMP_PATH=""
-    printf 'Created %s\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf 'Created %s\n' "${destination#"$SCRIPT_DIR"/}"
   fi
 }
 
@@ -151,24 +151,24 @@ create_host() {
   valid_host_name "$name" || fail "invalid host name '$name'"
   local hosts_dir="$MODULES_DIR/hosts"
   local destination="$hosts_dir/$name"
-  [[ ! -e "$destination" ]] || fail "host directory already exists: \${destination#"$SCRIPT_DIR"/}"
+  [[ ! -e "$destination" ]] || fail "host directory already exists: ${destination#"$SCRIPT_DIR"/}"
   flake_host_is_defined "$name" && fail "a NixOS configuration named '$name' is already defined"
-  module_is_defined "\${name}HostConfig" && fail "module '\${name}HostConfig' is already defined"
+  module_is_defined "${name}HostConfig" && fail "module '${name}HostConfig' is already defined"
 
-  TMP_PATH="$(mktemp -d "$hosts_dir/.\${name}.XXXXXX")"
+  TMP_PATH="$(mktemp -d "$hosts_dir/.${name}.XXXXXX")"
   sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-default.nix" > "$TMP_PATH/default.nix"
   sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-system.nix" > "$TMP_PATH/system.nix"
   cp -- "$TEMPLATES_DIR/host-hardware-configuration.nix" "$TMP_PATH/_hardware-configuration.nix"
 
   if ((DRY_RUN)); then
     printf 'dnx: dry run; no files will be created.\n'
-    show_generated_tree "$TMP_PATH" "\${destination#"$SCRIPT_DIR"/}"
+    show_generated_tree "$TMP_PATH" "${destination#"$SCRIPT_DIR"/}"
     rm -rf -- "$TMP_PATH"
     TMP_PATH=""
   else
     mv -- "$TMP_PATH" "$destination"
     TMP_PATH=""
-    printf 'Created %s/\n' "\${destination#"$SCRIPT_DIR"/}"
+    printf 'Created %s/\n' "${destination#"$SCRIPT_DIR"/}"
   fi
 }
 

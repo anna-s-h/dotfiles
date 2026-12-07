@@ -1,3 +1,7 @@
+-- ════════════════════════════════════════════════════════════════════
+-- Hyprland animations (curves and per-element timing)
+-- ════════════════════════════════════════════════════════════════════
+
 hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 hl.curve("linear", { type = "bezier", points = { { 0.0, 0.0 }, { 1.0, 1.0 } } })
 hl.animation({

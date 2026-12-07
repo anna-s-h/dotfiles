@@ -14,7 +14,7 @@
     wrap = false;
 
     undofile = true;
-    undodir = "/home/solanum/undo/"; #TODO make dynamic
+    # undodir left at the default, $XDG_STATE_HOME/nvim/undo, which is preserved
     incsearch = true;
     termguicolors = true; #enable full colorspace
 
