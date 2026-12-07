@@ -26,6 +26,8 @@
     hardware.bluetooth.enable = true;
     services.printing.enable = true;
 
+    programs.xwayland.enable = true;
+
     environment.etc."xdg/user-dirs.defaults".text = ''
       DESKTOP=desktop
       DOWNLOAD=downloads
