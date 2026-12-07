@@ -3,7 +3,7 @@
 { self, inputs, ... }: {
   flake.nixosConfigurations.elysium = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      elysiumHostConfig
+      elysiumConfiguration
       gor
       desktop
     ];

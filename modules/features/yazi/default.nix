@@ -4,6 +4,11 @@
 # ══════════════════════════════════════════════════════════════════════
 { ... }: {
   flake.nixosModules.yazi = { pkgs, ... }: {
+    # ── State kept across reboots (tmpfs root) ── NEW: per-feature persistence
+    persist.home.directories = [
+      ".local/state/yazi"
+    ];
+
     programs.yazi.enable = true;
 
     # ── Preview helpers ──

@@ -5,7 +5,7 @@
   flake.nixosModules.solanum = {...}: {
     users.users.solanum = {
       isNormalUser = true;
-      # tempest replaces this with a hashed file on /persist (see system.nix)
+      # tempest replaces this with a hashed file on /persist (passwordFiles, see tempestConfiguration.nix)
       initialPassword = "password";
 
       # ── Groups ── CHANGED: added device groups

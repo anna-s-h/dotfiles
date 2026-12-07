@@ -16,7 +16,7 @@ in {
       # ── Palette singleton for the QML ──
       palette = pkgs.writeText "Palette.qml" ''
         pragma Singleton
-        // Generated from the flake's colors module (features/colors). Do not edit.
+        // Generated from the flake's colors module (system/systemTheme/colors.nix). Do not edit.
         import Quickshell
         import QtQuick
 

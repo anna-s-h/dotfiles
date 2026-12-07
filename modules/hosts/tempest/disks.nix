@@ -1,4 +1,6 @@
 { inputs, ... }: {
+  # NEW: input declared here (flake-file)
+  flake-file.inputs.disko.url = "github:nix-community/disko";
   flake.nixosModules.tempestDisks = { ... }: {
     imports = [ inputs.disko.nixosModules.disko ];
 

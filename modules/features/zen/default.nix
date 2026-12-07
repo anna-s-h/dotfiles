@@ -8,6 +8,12 @@
 # Dropped: Plasma Integration (KDE only), Firefox Translations (built in), userChrome.
 # ══════════════════════════════════════════════════════════════════════
 { moduleWithSystem, ... }: {
+  # NEW: input declared here (flake-file). Repackaged upstream binaries, so it can
+  # follow our nixpkgs without losing anything.
+  flake-file.inputs.zen-browser = {
+    url = "github:0xc000022070/zen-browser-flake";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
   flake.nixosModules.zen = moduleWithSystem ({ inputs', ... }: { pkgs, ... }:
     let
       # ── Add-ons: extension ID → addons.mozilla.org name (IDs checked on AMO 2026-12-06) ──
@@ -34,6 +40,11 @@
         nativeMessagingHosts = [ pkgs.keepassxc ]; # KeePassXC-Browser ↔ KeePassXC
       };
     in {
+      # ── State kept across reboots (tmpfs root) ── NEW: per-feature persistence
+      persist.home.directories = [
+        ".config/zen" # profile: bookmarks, logins, add-on data
+      ];
+
       environment.systemPackages = [ zen ];
 
       # ── Default browser for apps and terminals ──

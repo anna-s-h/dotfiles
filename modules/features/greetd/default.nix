@@ -5,6 +5,11 @@
 # ══════════════════════════════════════════════════════════════════════
 { ... }: {
   flake.nixosModules.greetd = { config, lib, pkgs, ... }: {
+    # ── State kept across reboots (tmpfs root) ── NEW: per-feature persistence
+    persist.directories = [
+      { directory = "/var/cache/tuigreet"; user = "greeter"; group = "greeter"; } # last user / session
+    ];
+
     services.greetd = {
       enable = true;
       useTextGreeter = true; # keeps boot messages from drawing over the greeter

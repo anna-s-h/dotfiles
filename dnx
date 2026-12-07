@@ -153,11 +153,11 @@ create_host() {
   local destination="$hosts_dir/$name"
   [[ ! -e "$destination" ]] || fail "host directory already exists: ${destination#"$SCRIPT_DIR"/}"
   flake_host_is_defined "$name" && fail "a NixOS configuration named '$name' is already defined"
-  module_is_defined "${name}HostConfig" && fail "module '${name}HostConfig' is already defined"
+  module_is_defined "${name}Configuration" && fail "module '${name}Configuration' is already defined"
 
   TMP_PATH="$(mktemp -d "$hosts_dir/.${name}.XXXXXX")"
   sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-default.nix" > "$TMP_PATH/default.nix"
-  sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-system.nix" > "$TMP_PATH/system.nix"
+  sed "s/@HOST@/$name/g" "$TEMPLATES_DIR/host-configuration.nix" > "$TMP_PATH/${name}Configuration.nix"
   cp -- "$TEMPLATES_DIR/host-hardware-configuration.nix" "$TMP_PATH/_hardware-configuration.nix"
 
   if ((DRY_RUN)); then

@@ -1,13 +1,14 @@
 # ══════════════════════════════════════════════════════════════════════
 # Host: tempest
 # Tempest is the most powerful desktop I have owned. It is the my main workstation and the flagship of this fleet.
-# Hardware: Minisforum MS-S1 MAX (modules/features/ms-s1-max)
+# Hardware: Minisforum MS-S1 MAX (modules/system/drivers/ms-s1-max.nix)
 # ══════════════════════════════════════════════════════════════════════
 { self, inputs, ... }: {
   flake.nixosConfigurations.tempest = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       # ── This machine ──
-      tempestHostConfig
+      tempestConfiguration  # CHANGED: was tempestHostConfig; split by concern (hosts/tempest/*.nix)
+      passwordFiles         # NEW: password hashes on /persist + set-password + switch check
       tempestDisks          # CHANGED: now imports disko itself
       # ── Hardware ──
       msS1Max               # NEW: MS-S1 MAX support (replaces the bare nix-strix-halo import)
@@ -17,8 +18,7 @@
       keyboard              # NEW: kanata / keyd for your Corne v4, Dell keyboard, Razer mouse
       peripherals           # NEW: QMK / VIA / Vial, antimicrox, wireshark
       # ── tmpfs root ──
-      preservation          # CHANGED: no longer pulled in by core
-      solanumPreservation   # CHANGED: was defined but never imported
+      preservation          # CHANGED: no longer pulled in by core; persistence is now listed per feature (persist.*)
       # ── Desktop and user ──
       desktop               # CHANGED: now the full shared desktop (greetd, theme, zen, quickshell...)
       solanum

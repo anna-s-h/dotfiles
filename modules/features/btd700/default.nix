@@ -11,6 +11,11 @@
 # The dongle itself is a standard USB audio device; no kernel driver is needed.
 # ══════════════════════════════════════════════════════════════════════
 { inputs, moduleWithSystem, ... }: {
+  # NEW: input declared here (flake-file). Plain source, pinned by flake.lock.
+  flake-file.inputs.btd700ctl = {
+    url = "github:sobalap/btd700ctl";
+    flake = false;
+  };
 
   # ── Package: upstream library + daemon + our CLI ───────────────────
   perSystem = { pkgs, ... }: {

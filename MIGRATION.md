@@ -94,16 +94,18 @@ Already done: BTD 700 / HDB 630 (`features/btd700`).
 | Decision | Where |
 |---|---|
 | Q2 passwords | `features/passwords` (pass-wayland, keepassxc, gpg-agent + pinentry-qt, `pass-pick` on SUPER+B); KeePassXC autostarts on the SUPER+P workspace; store git-ignored |
-| Q3 apps | `features/apps/{desktop-apps,creative,game-dev,emulation,peripherals}.nix`, gaming extras in `features/gaming` |
+| Q3 apps | `attrs/{desktop-apps,creative,game-dev,emulation,peripherals}`, gaming extras in `attrs/gaming` |
 | Q4 history | `features/zsh`: no history file, atuin only; old aliases back |
 | Q5 quickshell | `features/quickshell` (your 6 QML files + generated `Palette.qml`, in /etc/xdg/quickshell/default); clipboard = cliphist + fuzzel; menu / search = fuzzel; notifications bind removed |
-| Q6 NAS | `features/nas` (any number of shares) + the 5 old mounts in `hosts/tempest/system.nix` |
+| Q6 NAS | `system/nas` (any number of shares) + the 5 old mounts in `hosts/tempest/nas.nix` |
 | Q7 Zen | `features/zen`: 9 add-ons force-installed by policy, KeePassXC native host |
 | Q8 font | MesloLGS Nerd Font in theme, foot, fuzzel, hyprlock (+ font-awesome, Source Han, Open Sans) |
-| Q9 palette | `features/colors` = custom-mirage (common / ansi / syntax / other / accent); all users updated |
+| Q9 palette | `system/systemTheme/colors.nix` = custom-mirage (common / ansi / syntax / other / accent); all users updated |
 | Q10 music | `features/music`: mpd user service → /mnt/NAS/media/music, mpd-mpris, rmpc with `rmpc.ron` |
-| desktop | `features/desktop`: SDDM removed; imports greetd, theme, quickshell, foot, fuzzel, yazi, zen, userDirs |
-| other | git in core; NIXOS_OZONE_WL; xdgOpenUsePortal; udiskie service; preservation for all new app state |
+| desktop | `system/desktop`: SDDM removed; imports greetd, theme, quickshell, foot, fuzzel, yazi, zen, userDirs |
+| other | git in core; NIXOS_OZONE_WL; xdgOpenUsePortal; udiskie service; preservation for all new app state (now listed in each feature: `persist.*`) |
+| layout (2026-12-06) | voidarc layout: `features/` apps, `attrs/` bundles, `system/` base modules, `hosts/<host>/<host>Configuration.nix` split by concern; unfree allow-list; inputs in features (flake-file); treefmt + host-build checks |
+| passwords on tmpfs root | `system/preservation/password-files.nix`: `set-password <user>`, switch refused while `/persist/passwords/<user>` is missing |
 
 Differences from the old build, on purpose:
 - VIA / Vial udev: logged-in user only (uaccess), not world-writable `0666` hidraw.

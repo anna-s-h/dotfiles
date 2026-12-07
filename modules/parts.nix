@@ -1,7 +1,10 @@
 # ══════════════════════════════════════════════════════════════════════
 # Flake-parts setup: imported flake modules and the systems we build for
+# CHANGED: moved from modules/flake/parts.nix (voidarc layout, see docs/dendritic-references.md)
 # ══════════════════════════════════════════════════════════════════════
 { inputs, ... }: {
+  # NEW: input declared here (flake-file)
+  flake-file.inputs.wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
 
   # ── Flake modules ──────────────────────────────────────────────────
   # nix-wrapper-modules: adds flake.wrappers.<name>, exposed as packages.<system>.<name>
