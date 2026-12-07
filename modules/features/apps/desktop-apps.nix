@@ -37,7 +37,7 @@
       description = "Automount removable drives";
       wantedBy = [ "default.target" ];
       serviceConfig = {
-        ExecStart = "${lib.getExe pkgs.udiskie} --automount --notify --no-tray";
+        ExecStart = "${lib.getExe' pkgs.udiskie "udiskie"} --automount --notify --no-tray"; # getExe' : udiskie sets no mainProgram
         Restart = "on-failure";
       };
     };
