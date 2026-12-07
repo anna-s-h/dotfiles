@@ -3,13 +3,14 @@
 { self, inputs, ... }: {
   flake.nixosConfigurations.tempest = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      nix-strix-halo.nixosModules.default
       tempestHostConfig
       tempestDisks
       hugePage
       desktop
       solanum
       zsh
+    ] ++ [
+      inputs.nix-strix-halo.nixosModules.default
     ];
   };
 }
