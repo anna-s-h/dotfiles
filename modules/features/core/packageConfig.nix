@@ -64,11 +64,13 @@ in
 
   config = {
     # Package sets used by flake-parts.
-    perSystem = { system, ... }: {
+    perSystem = { system, ... }: let
+      pkgsBase = mkPkgs system [ (baseOverlay system) ];
+    in {
       # Internal exception: wrapper definitions use this only to select
       # their own underlying package.
-      _module.args.pkgs-base =
-        mkPkgs system [ (baseOverlay system) ];
+      wrappers.pkgs = pkgsBase;
+      _module.args.pkgs-base = pkgsBase;
 
       # The normal package set: unstable selections plus wrapper replacements.
       _module.args.pkgs =

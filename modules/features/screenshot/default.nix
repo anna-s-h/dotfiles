@@ -1,14 +1,15 @@
 { ... }: {
-  perSystem = { pkgs, ... }: {
+  perSystem = { pkgs, pkgs-base, ... }: {
     packages.screenshot = pkgs.writeShellApplication {
       name = "screenshot";
 
       runtimeInputs = with pkgs; [
         grim
         wl-clipboard
-        hyprland
         gawk
         coreutils
+      ] ++ [
+        pkgs-base.hyprland
       ];
 
       text = ''
