@@ -9,6 +9,7 @@
     nvim
     greetd
     desktopApps
+    mouseMods
   ];
 
   in {

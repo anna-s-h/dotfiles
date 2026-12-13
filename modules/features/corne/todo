@@ -1,4 +1,0 @@
-this should be:
-features/corne (enables the xkb patch and kanata layout for corne devices)
-features/mouseMods (enables the keyd patch for mouse button modkeys)
-etc...

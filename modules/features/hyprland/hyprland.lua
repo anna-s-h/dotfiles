@@ -1,6 +1,12 @@
 require("binds")
 require("animations")
 
+-- TODO: move this somehow? 
+hl.device({
+    name = "kanata-corne",
+    kb_file = "/etc/keyboard/corne.xkb",
+})
+
 hl.config({
     animations = {
         enabled = true,

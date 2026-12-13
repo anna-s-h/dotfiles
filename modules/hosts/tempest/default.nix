@@ -13,6 +13,7 @@
       yazi
       zen
       gaming
+      corne
     ];
   };
 }
