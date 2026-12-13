@@ -1,9 +1,11 @@
 { inputs, moduleWithSystem, self, ... }: {
-  flake.wrappers.zsh = moduleWithSystem ({ pkgs, pkgs-unstable, ... }: {
+  flake.wrappers.zsh = moduleWithSystem ({ pkgs, pkgs-base, ... }: {
     imports = [ inputs.wrappers.lib.wrapperModules.zsh ];
+    
+    package = pkgs-base.zsh;
 
     zshAliases = {
-      some = pkgs.lib.getExe pkgs-unstable.vim;
+      some = pkgs.lib.getExe pkgs.nvim;
       ff = pkgs.lib.getExe pkgs.fastfetch;
       cat = pkgs.lib.getExe pkgs.bat;
     };

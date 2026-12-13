@@ -6,7 +6,6 @@ impermenance
 complexity reduction
 
 feature completeness:
-  - dendritic feature parity
 	- keyboard
 	- monitors per system with fallback
 	- yazi
@@ -41,4 +40,7 @@ feature completeness:
 	- hypridle
 	- other programs from old solanum.home.packages
 	- remove uwsm
+  - android emulation
+  - game emulators
+  - game modding platforms
 	- fix or replace sddm (missing cursor, invisible popup)

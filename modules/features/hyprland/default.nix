@@ -1,6 +1,7 @@
 { inputs, moduleWithSystem, self, ... }: {
-  flake.wrappers.hyprland = moduleWithSystem ({ pkgs, self', pkgs-unstable, ... }: {
+  flake.wrappers.hyprland = moduleWithSystem ({ pkgs, self', pkgs-base, ... }: {
     imports = [ inputs.wrappers.lib.wrapperModules.hyprland ];
+    package = pkgs-base.hyprland;
 
     lua.dirs = [ ./. ];
 

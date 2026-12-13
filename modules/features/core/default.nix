@@ -5,6 +5,8 @@
     bootloader
     sheogorath
     preservation
+    git 
+    packageConfig
   ]) ++ [
     inputs.disko.nixosModules.disko
     inputs.preservation.nixosModules.preservation

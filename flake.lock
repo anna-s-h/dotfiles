@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "btd700ctl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784488898,
+        "narHash": "sha256-qi/bWpGxeBbJeWLGdAnMzUFLNRvTTmUrBedSK4LkSF4=",
+        "owner": "sobalap",
+        "repo": "btd700ctl",
+        "rev": "747f3d6bcac91bdb36872038225e06eebc93f07a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sobalap",
+        "repo": "btd700ctl",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -179,6 +195,27 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "zen-browser",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796066311,
+        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
         "type": "github"
       }
     },
@@ -596,6 +633,7 @@
     },
     "root": {
       "inputs": {
+        "btd700ctl": "btd700ctl",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
@@ -604,7 +642,9 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "preservation": "preservation",
-        "wrappers": "wrappers"
+        "treefmt-nix": "treefmt-nix_2",
+        "wrappers": "wrappers",
+        "zen-browser": "zen-browser"
       }
     },
     "spine-triton": {
@@ -1280,6 +1320,26 @@
         "type": "github"
       }
     },
+    "treefmt-nix_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
@@ -1376,6 +1436,27 @@
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Xilinx/XRT"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797052918,
+        "narHash": "sha256-SK2fx2oCU06hOWdTg7Ca9B/gmzIpXP3abBf7lgC4v+c=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "fa23d4aa76b2badbc2b241078415016888a576af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "type": "github"
       }
     }
   },

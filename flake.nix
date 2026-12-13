@@ -12,13 +12,30 @@
     disko.url = "github:nix-community/disko";
     nix-strix-halo.url = "github:hellas-ai/nix-strix-halo";
 
+    btd700ctl = {
+      url = "github:sobalap/btd700ctl";
+      flake = false;
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # TODO: is it worth using a flake input? What is the advantage over using the package?
     #hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     #hyprland-plugins = {
     #  url = "github:hyprwm/hyprland-plugins";
     #  inputs.hyprland.follows = "hyprland";
     #};
-
-    #rose-pine-hyprcursor = { # TODO: use the one I am developing
+    
+    # TODO: use the one I am developing
+    #rose-pine-hyprcursor = { 
     #  url = "github:ndom91/rose-pine-hyprcursor";
     #  inputs.nixpkgs.follows = "nixpkgs";
     #  inputs.hyprlang.follows = "hyprland/hyprlang";
