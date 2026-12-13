@@ -66,7 +66,7 @@ hl.monitor({
 })
 
 hl.monitor({
-    output = "DP-1",
+    output = "DP-10",
     mode = "preferred",
     position = "auto-left",
     scale = "1",
@@ -74,18 +74,11 @@ hl.monitor({
 })
 
 hl.monitor({
-    output = "DP-2",
-    mode = "1920x1080@119.88Hz",
+    output = "DP-9",
+    mode = "3840x2160@60",
     position = "auto-up",
-    scale = "1.333",
+    scale = "2",
 })
-
---hl.monitor({
---    output = "DP-2",
-    --mode = "preferred",
-    --position = "auto-up",
-    --scale = "2",
---})
 
 hl.workspace_rule({
     workspace = "1",

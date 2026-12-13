@@ -5,6 +5,7 @@
     modules = with self.nixosModules; [
       tempestHostConfig
       tempestDisks
+      msS1Max
       hugePage
       desktop
       solanum
