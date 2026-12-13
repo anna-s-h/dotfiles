@@ -8,6 +8,7 @@
     audio
     nvim
     greetd
+    desktopApps
   ];
 
   in {

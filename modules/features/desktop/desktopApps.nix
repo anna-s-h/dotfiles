@@ -1,7 +1,8 @@
 { ... }: {
   unfree.packages = [ "obsidian" ];
+  unstable.packages = [ "vesktop" ];
 
-  flake.nixosModules.desktopApps = { lib, pkgs, pkgs-unstable, ... }: {
+  flake.nixosModules.desktopApps = { lib, pkgs, ... }: {
 
     environment.systemPackages = with pkgs; [
       # ── Notes and photos ──
@@ -22,8 +23,7 @@
       # ── Game dev ──
       godot_4
       ldtk
-    ] ++ [
-      pkgs-unstable.vesktop
+      vesktop
     ];
 
     programs.obs-studio = {

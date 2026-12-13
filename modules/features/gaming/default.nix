@@ -21,16 +21,16 @@
 #     (split-lock mitigation off), preempt=full, protontricks.
 # ══════════════════════════════════════════════════════════════════════
 { moduleWithSystem, ... }: {
+  unfree.packages = [
+    "steam"
+    "steam-run"
+    "steam-unwrapped" # why?
+  ];
+  unstable.packages = [
+    "proton-ge-bin"
+    "proton-cachyos-bin" 
+  ];
   flake.nixosModules.gaming = moduleWithSystem ({ ... }: { pkgs, ... }: {
-
-    unfree.packages = [
-      "steam"
-      "steam-run"
-    ];
-    unstable.packages = [
-      "proton-ge-bin"
-      "proton-cachyos-bin" 
-    ];
 
     # TODO: make the utility for user folders better
     #persist.users.solanum.directories = [
