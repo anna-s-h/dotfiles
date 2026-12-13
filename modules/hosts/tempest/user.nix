@@ -1,8 +1,8 @@
 {...}:{
   flake.nixosModules.solanum = {...}: {
+    passwordFiles.users = [ "solanum" ];
     users.users.solanum = {
       isNormalUser = true;
-      initialPassword = "password";
       extraGroups = [
         "wheel"
       ];

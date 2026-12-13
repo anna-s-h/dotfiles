@@ -3,9 +3,9 @@
 
 {...}:{
   flake.nixosModules.sheogorath = {...}: {
+    passwordFiles.users = [ "sheogorath" ];
     users.users.sheogorath = {
       isNormalUser = true;
-      initialPassword = "password";
       extraGroups = [
         "wheel"
       ];

@@ -8,6 +8,7 @@
     git 
     packageConfig
     nh
+    passwordFiles
   ]) ++ [
     inputs.disko.nixosModules.disko
     inputs.preservation.nixosModules.preservation
