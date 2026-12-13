@@ -7,6 +7,7 @@
     networking
     audio
     nvim
+    greetd
   ];
 
   in {
@@ -15,12 +16,6 @@
     environment.systemPackages = with pkgs; [
       pkgs.xdg-user-dirs
     ];
-
-    services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-      #wayland.compositor = "kwin";
-    };
 
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;

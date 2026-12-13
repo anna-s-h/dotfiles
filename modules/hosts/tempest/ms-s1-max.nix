@@ -88,6 +88,8 @@
 
     boot = {
       kernelParams = [
+        "amd_io_mmu=on"
+        "io_mmu=pt" 
         "amd_pstate=active"
         "iommu=pt"                          # (was from nix-strix-halo tuning)
         # GPU memory on demand: both values, or the limit is not applied reliably
@@ -162,8 +164,11 @@
 
     # ── Hardware tools and ROCm basics ───────────────────────────────
     environment = {
-      # gfx1151 is native in ROCm 7+; this only helps older prebuilt tools, otherwise a no-op
-      variables.HSA_OVERRIDE_GFX_VERSION = "11.5.1";
+      variables = {
+        HSA_OVERRIDE_GFX_VERSION = "11.5.1";
+        HCC_AMDGPU_TARGET = "gfx1151";
+        HSA_ENABLE_SDMA = "1";
+      };
       systemPackages = with pkgs; [
         pciutils usbutils lm_sensors nvme-cli ethtool tpm2-tools
         amdgpu_top radeontop nvtopPackages.amd

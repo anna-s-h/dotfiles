@@ -10,8 +10,9 @@
       desktop
       solanum
       zsh
-    ] ++ [
-      inputs.nix-strix-halo.nixosModules.default
+      yazi
+      zen
+      gaming
     ];
   };
 }

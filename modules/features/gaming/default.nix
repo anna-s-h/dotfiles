@@ -21,10 +21,21 @@
 #     (split-lock mitigation off), preempt=full, protontricks.
 # ══════════════════════════════════════════════════════════════════════
 { moduleWithSystem, ... }: {
-  # NEW: unfree allow-list (modules/flake/unfree.nix): Steam (the client is unfree; proton-ge-bin is BSD)
-  unfree.packages = [ "steam" "steam-run" ];
+  flake.nixosModules.gaming = moduleWithSystem ({ ... }: { pkgs, ... }: {
 
-  flake.nixosModules.gaming = moduleWithSystem ({ pkgs-unstable, ... }: { pkgs, ... }: {
+    unfree.packages = [
+      "steam"
+      "steam-run"
+    ];
+    unstable.packages = [
+      "proton-ge-bin"
+      "proton-cachyos-bin" 
+    ];
+
+    # TODO: make the utility for user folders better
+    #persist.users.solanum.directories = [
+    #  "games"
+    #];
 
     # ── Steam ──
     programs.steam = {
@@ -34,8 +45,8 @@
       gamescopeSession.enable = true;               # "Steam (gamescope)" big-picture session
       # extra compatibility tools, both from nixos-unstable (see top)
       extraCompatPackages = [
-        pkgs-unstable.proton-ge-bin      # "GE-Proton…"
-        pkgs-unstable.proton-cachyos-bin # "Proton-CachyOS": FSR 4 upgrade on by itself
+        pkgs.proton-ge-bin      # "GE-Proton…"
+        pkgs.proton-cachyos-bin # "Proton-CachyOS": FSR 4 upgrade on by itself
       ];
       extest.enable = true;                         # NEW (old build): Steam Input works on Wayland
       protontricks.enable = true;                   # winetricks for a game's prefix
