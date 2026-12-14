@@ -31,11 +31,9 @@
     "proton-cachyos-bin" 
   ];
   flake.nixosModules.gaming = moduleWithSystem ({ ... }: { pkgs, ... }: {
-
-    # TODO: make the utility for user folders better
-    #persist.users.solanum.directories = [
-    #  "games"
-    #];
+    persist.users.directories = [
+      "games"
+    ];
 
     # ── Steam ──
     programs.steam = {

@@ -4,6 +4,9 @@
 # ══════════════════════════════════════════════════════════════════════
 { ... }: {
   flake.nixosModules.yazi = { pkgs, ... }: {
+    persist.users.directories = [
+      ".local/state/yazi"
+    ];
     programs.yazi.enable = true;
 
     # ── Preview helpers ──

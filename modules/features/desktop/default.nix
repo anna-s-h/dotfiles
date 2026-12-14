@@ -37,5 +37,17 @@
       VIDEOS=videos
     '';
 
+    persist.users.directories = [
+      "dotfiles" # this repo TODO: move this to NH? or something
+      "documents"
+      "pictures"
+      "downloads"
+      "keys"
+      "videos"
+      # TODO: move the below into seperate features
+      ".local/state/wireplumber"
+      ".local/state/nvim"
+    ];
+
   });
 }

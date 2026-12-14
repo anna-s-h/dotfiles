@@ -3,11 +3,21 @@
     let
       cfg = config.persist;
       inherit (lib) mkOption types;
+
       entries = description: mkOption {
         type = types.listOf (types.either types.str types.attrs);
         default = [ ];
         inherit description;
       };
+
+      normalUsers = lib.filterAttrs
+        (_: user: user.isNormalUser or false)
+        config.users.users;
+
+      userDirectories = lib.mapAttrs
+        (_: _: cfg.users.directories)
+        normalUsers;
+
     in {
     imports = [ inputs.preservation.nixosModules.preservation ];
 
@@ -19,7 +29,9 @@
         description = "Where persisted state lives (a real filesystem).";
       };
       directories = entries "System directories to keep (absolute paths).";
+      users.directories = entries "Per-user directories to keep (paths relative to home).";
       files = entries "System files to keep (absolute paths).";
+      users.files = entries "Per-user files to keep (paths relative to home).";
     };
 
     config = {
@@ -49,6 +61,13 @@
             "/etc/NetworkManager/system-connections"
             "/tmp" # cleaned on reboot anyway; exists on disk in case someone tries writing large files to it
           ] ++ cfg.directories;
+          users = lib.mapAttrs (name: user: {
+            directories = map (directory: {
+              directory = directory;
+              mode = "0755";
+            })
+            cfg.users.directories;
+          }) userDirectories;
         };
       };
     };

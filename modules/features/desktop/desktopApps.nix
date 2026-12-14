@@ -4,6 +4,10 @@
 
   flake.nixosModules.desktopApps = { lib, pkgs, ... }: {
 
+    persist.users.directories = [
+      ".config/vesktop"
+    ];
+
     environment.systemPackages = with pkgs; [
       # ── Notes and photos ──
       obsidian

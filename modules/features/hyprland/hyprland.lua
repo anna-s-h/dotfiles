@@ -3,7 +3,7 @@ require("animations")
 
 -- TODO: move this somehow? 
 hl.device({
-    name = "kanata-corne",
+    name = "kanata",
     kb_file = "/etc/keyboard/corne.xkb",
 })
 

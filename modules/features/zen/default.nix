@@ -21,12 +21,12 @@
         "uBlock0@raymondhill.net" = "ublock-origin";
         "addon@darkreader.org" = "darkreader";
         "sponsorBlocker@ajay.app" = "sponsorblock";
-        "keepassxc-browser@keepassxc.org" = "keepassxc-browser";
-        "{73a6fe31-595d-460b-a920-fcc0f8843232}" = "noscript";
+        "keepassxc-browser@keepassxc.org" = "keepassxc-browser"; # TODO: replace
         "jid1-BoFifL9Vbdl2zQ@jetpack" = "decentraleyes";
         "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = "auto-tab-discard";
         "Tab-Session-Manager@sienori" = "tab-session-manager";
         "{cb31ec5d-c49a-4e5a-b240-16c767444f62}" = "indie-wiki-buddy";
+        # TODO: check for others; nvim controls
       };
 
       zen = inputs'.zen-browser.packages.default.override { # the "beta" (stable) channel
@@ -40,9 +40,10 @@
         nativeMessagingHosts = [ pkgs.keepassxc ]; # KeePassXC-Browser ↔ KeePassXC
       };
     in {
+      persist.users.directories = [
+        ".config/zen"
+      ];
       environment.systemPackages = [ zen ];
-
-      # ── Default browser for apps and terminals ──
-      environment.sessionVariables.BROWSER = "${zen}/bin/zen-beta";
+      environment.sessionVariables.BROWSER = "${zen}/bin/zen-beta"; # make default
     });
 }
