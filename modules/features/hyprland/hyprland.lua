@@ -2,10 +2,10 @@ require("binds")
 require("animations")
 
 -- TODO: move this somehow? 
-hl.device({
-    name = "kanata",
-    kb_file = "/etc/keyboard/corne.xkb",
-})
+--hl.device({
+    --name = "kanata",
+    --kb_file = "/etc/keyboard/corne.xkb",
+--})
 
 hl.config({
     animations = {
@@ -44,7 +44,8 @@ hl.config({
     input = {
         float_switch_override_focus = 0,
         follow_mouse = 2,
-        --kb_file = nix.xkbFile, 
+        -- kb_file = nix.xkbFile,
+        kb_file = "/etc/keyboard/corne.xkb", -- moved back to being global
     },
     misc = {
         enable_anr_dialog = false,

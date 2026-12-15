@@ -7,7 +7,7 @@
           devices = ["/dev/input/by-id/usb-Razer_Razer_DeathAdder_V3-event-mouse"];
           config = ''
             (defsrc mfwd mbck)
-            (deflayer mouseMods rsft rctl)
+            (deflayer mouseMods lsft lctl)
           '';
         };
       };
