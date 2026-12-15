@@ -64,6 +64,7 @@ end)
 
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
 
+-- TODO: move these to nix set
 hl.monitor({
     output = "HDMI-A-1",
     mode = "preferred",
@@ -89,37 +90,37 @@ hl.monitor({
 hl.workspace_rule({
     workspace = "1",
     persistent = true,
-    monitor = "DP-1",
+    monitor = "DP-10",
 })
 
 hl.workspace_rule({
     workspace = "2",
     persistent = true,
-    monitor = "DP-1",
+    monitor = "DP-10",
 })
 
 hl.workspace_rule({
     workspace = "3",
     persistent = true,
-    monitor = "DP-1",
+    monitor = "DP-10",
 })
 
 hl.workspace_rule({
     workspace = "4",
     persistent = true,
-    monitor = "DP-1",
+    monitor = "DP-10",
 })
 
 hl.workspace_rule({
     workspace = "5",
     persistent = true,
-    monitor = "DP-1",
+    monitor = "DP-9",
 })
 
 hl.workspace_rule({
     workspace = "6",
     persistent = true,
-    monitor = "HDMI-A-1",
+    monitor = "DP-9",
 })
 
 hl.workspace_rule({

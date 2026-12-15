@@ -13,6 +13,7 @@
       getExe = pkgs.lib.getExe;
       eza = "${getExe pkgs.eza} --icons=auto --group-directories-first";
     in {
+
       imports = [ inputs.wrappers.lib.wrapperModules.zsh ];
 
       # ── Aliases ──
@@ -67,6 +68,11 @@
 
   # ── NixOS side: login shell + the tools the hooks call ─────────────
   flake.nixosModules.zsh = moduleWithSystem ({ self', ... }: { lib, pkgs, ... }: {
+    persist.users.directories = [
+      ".atuin"
+      ".local/share/atuin"
+    ];
+
     programs.zsh.enable = true;
     users.defaultUserShell = self'.packages.zsh;
     # CHANGED 2026-12-07 (foot opened zsh's first-run wizard, no settings): NixOS writes

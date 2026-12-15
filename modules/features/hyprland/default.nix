@@ -27,6 +27,7 @@
     programs.hyprland = {
       enable = true;
       package = self'.packages.hyprland;
+      xwayland.enable = true;
     };
   });
 

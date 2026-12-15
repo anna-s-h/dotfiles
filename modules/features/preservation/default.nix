@@ -59,7 +59,7 @@
             "/var/lib/upower"
             "/var/lib/cups"
             "/etc/NetworkManager/system-connections"
-            "/tmp" # cleaned on reboot anyway; exists on disk in case someone tries writing large files to it
+            { directory = "/tmp"; mode = "1777"; } # cleaned on reboot anyway; exists on disk in case someone tries writing large files to it
           ] ++ cfg.directories;
           users = lib.mapAttrs (name: user: {
             directories = map (directory: {

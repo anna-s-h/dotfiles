@@ -33,6 +33,8 @@
   flake.nixosModules.gaming = moduleWithSystem ({ ... }: { pkgs, ... }: {
     persist.users.directories = [
       "games"
+      ".steam"
+      ".local/share/Steam"
     ];
 
     # ── Steam ──

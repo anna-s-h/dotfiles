@@ -45,5 +45,6 @@
       ];
       environment.systemPackages = [ zen ];
       environment.sessionVariables.BROWSER = "${zen}/bin/zen-beta"; # make default
+      # TODO: add nixpkgs search
     });
 }

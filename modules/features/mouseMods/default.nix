@@ -1,20 +1,17 @@
 { ... }: {
   flake.nixosModules.mouseMods = { ... }: {
-    
-    services.keyd = {
+    services.kanata = {
       enable = true;
       keyboards = {
-        mouse = {
-          ids = ["1532:00b2:19ad785e"];
-          settings = {
-            main = {
-              mouse2 = "rightshift";
-              mouse1 = "rightcontrol";
-            };
-          };
+        mouseMods = {
+          devices = ["/dev/input/by-id/usb-Razer_Razer_DeathAdder_V3-event-mouse"];
+          config = ''
+            (defsrc mfwd mbck)
+            (deflayer mouseMods rsft rctl)
+          '';
         };
       };
     };
-
   };
 }
+

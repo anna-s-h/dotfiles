@@ -9,11 +9,13 @@
       hugePage
       desktop
       solanum
+
+      foot
+      corne
       zsh
       yazi
       zen
       gaming
-      corne
     ];
   };
 }
