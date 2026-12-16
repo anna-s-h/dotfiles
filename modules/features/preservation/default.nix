@@ -1,24 +1,23 @@
 { inputs, ... }: {
-  flake.nixosModules.preservation = { config, lib, ... }:
-    let
-      cfg = config.persist;
-      inherit (lib) mkOption types;
+  flake.nixosModules.preservation = { config, lib, ... }: let
+    cfg = config.persist;
+    inherit (lib) mkOption types;
 
-      entries = description: mkOption {
-        type = types.listOf (types.either types.str types.attrs);
-        default = [ ];
-        inherit description;
-      };
+    entries = description: mkOption {
+      type = types.listOf (types.either types.str types.attrs);
+      default = [ ];
+      inherit description;
+    };
 
-      normalUsers = lib.filterAttrs
-        (_: user: user.isNormalUser or false)
-        config.users.users;
+    normalUsers = lib.filterAttrs
+      (_: user: user.isNormalUser or false)
+      config.users.users;
 
-      userDirectories = lib.mapAttrs
-        (_: _: cfg.users.directories)
-        normalUsers;
+    userDirectories = lib.mapAttrs
+      (_: _: cfg.users.directories)
+      normalUsers;
 
-    in {
+  in {
     imports = [ inputs.preservation.nixosModules.preservation ];
 
     # Utility for modules to more easily register persistent files

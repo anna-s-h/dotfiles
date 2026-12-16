@@ -36,6 +36,19 @@
             installation_mode = "force_installed";
           }) addons;
           DisableTelemetry = true;
+          SearchEngines = {
+            Add = [{
+              Name = "Nix Packages";
+              URLTemplate = "https://search.nixos.org/packages?type=packages&query={searchTerms}";
+              Alias = "@np";
+              IconURL = "https://wiki.nixos.org/favicon.ico";
+            } {
+              Name = "NixOS Options";
+              URLTemplate = "https://search.nixos.org/options?query={searchTerms}";
+              Alias = "@no";
+              IconURL = "https://wiki.nixos.org/favicon.ico";
+            }];
+          };
         };
         nativeMessagingHosts = [ pkgs.keepassxc ]; # KeePassXC-Browser ↔ KeePassXC
       };

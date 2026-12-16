@@ -30,11 +30,12 @@
     "proton-ge-bin"
     "proton-cachyos-bin" 
   ];
-  flake.nixosModules.gaming = moduleWithSystem ({ ... }: { pkgs, ... }: {
+  flake.nixosModules.gaming = moduleWithSystem ({ inputs', ... }: { pkgs, ... }: {
     persist.users.directories = [
       "games"
       ".steam"
       ".local/share/Steam"
+      ".config/AmethystModManager"
     ];
 
     # ── Steam ──
@@ -102,6 +103,7 @@
       satisfactorymodmanager
       prismlauncher           # Minecraft
       glfw3-minecraft         # native Wayland GLFW for Minecraft (Prism: Settings → Use system GLFW)
+      inputs'.amethyst.packages.default
     ];
   });
 }

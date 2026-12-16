@@ -15,10 +15,6 @@
   in {
     imports = modules;
 
-    environment.systemPackages = with pkgs; [
-      pkgs.xdg-user-dirs
-    ];
-
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;
     hardware.bluetooth.enable = true;
@@ -37,8 +33,22 @@
       VIDEOS=videos
     '';
 
+    systemd.user.services.xdg-user-dirs = {
+      description = "Initialize XDG user directories";
+
+      wantedBy = [ "default.target" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update";
+      };
+
+      environment = {
+        LC_ALL = "C.UTF-8";
+      };
+    };
+
     persist.users.directories = [
-      "dotfiles" # this repo TODO: move this to NH? or something
       "documents"
       "pictures"
       "downloads"

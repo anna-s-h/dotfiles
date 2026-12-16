@@ -9,6 +9,7 @@
       hugePage
       desktop
       solanum
+      nas
 
       foot
       corne

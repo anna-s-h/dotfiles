@@ -11,7 +11,8 @@
     preservation.url = "github:nix-community/preservation";
     disko.url = "github:nix-community/disko";
     nix-strix-halo.url = "github:hellas-ai/nix-strix-halo";
-    
+    amethyst.url = "github:ChrisDKN/Amethyst-Mod-Manager";   
+
     btd700ctl = {
       url = "github:sobalap/btd700ctl";
       flake = false;
