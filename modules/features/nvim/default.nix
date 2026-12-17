@@ -13,6 +13,10 @@
     };
 
   flake.nixosModules.nvim = moduleWithSystem ({ self', ... }: {
+    persist.users.directories = [
+      ".local/state/nvim"
+    ];
+
     environment.systemPackages = [
       self'.packages.nvim
     ];

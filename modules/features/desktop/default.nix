@@ -53,9 +53,6 @@
       "pictures"
       "downloads"
       "videos"
-      # TODO: move the below into seperate features
-      ".local/state/wireplumber"
-      ".local/state/nvim"
     ];
 
   });

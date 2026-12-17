@@ -9,13 +9,25 @@
       inherit description;
     };
 
+    # Preserve the upstream preservation module's per-entry attributes.
+    # String entries remain convenient; directories get the existing default
+    # permissions, while files use the upstream file entry shape unchanged.
+    normalizeDirectory = entry:
+      if builtins.isString entry then {
+        directory = entry;
+        mode = "0755";
+      } else
+        entry;
+
+    normalizeFile = entry:
+      if builtins.isString entry then {
+        file = entry;
+      } else
+        entry;
+
     normalUsers = lib.filterAttrs
       (_: user: user.isNormalUser or false)
       config.users.users;
-
-    userDirectories = lib.mapAttrs
-      (_: _: cfg.users.directories)
-      normalUsers;
 
   in {
     imports = [ inputs.preservation.nixosModules.preservation ];
@@ -42,7 +54,6 @@
 
       preservation = {
         enable = true;
-        # CHANGED: the root and the feature lists come from persist.*
         preserveAt.${cfg.root} = {
           files = [
             { file = "/etc/machine-id"; inInitrd = true; }
@@ -60,13 +71,10 @@
             "/etc/NetworkManager/system-connections"
             { directory = "/tmp"; mode = "1777"; } # cleaned on reboot anyway; exists on disk in case someone tries writing large files to it
           ] ++ cfg.directories;
-          users = lib.mapAttrs (name: user: {
-            directories = map (directory: {
-              directory = directory;
-              mode = "0755";
-            })
-            cfg.users.directories;
-          }) userDirectories;
+          users = lib.mapAttrs (_: _: {
+            directories = map normalizeDirectory cfg.users.directories;
+            files = map normalizeFile cfg.users.files;
+          }) normalUsers;
         };
       };
     };

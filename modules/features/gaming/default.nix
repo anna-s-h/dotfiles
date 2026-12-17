@@ -30,13 +30,19 @@
     "proton-ge-bin"
     "proton-cachyos-bin" 
   ];
-  flake.nixosModules.gaming = moduleWithSystem ({ inputs', ... }: { pkgs, ... }: {
+  flake.nixosModules.gaming = moduleWithSystem ({ inputs', ... }: { config, lib, pkgs, ... }: {
     persist.users.directories = [
       "games"
       ".steam"
       ".local/share/Steam"
       ".config/AmethystModManager"
     ];
+
+    # Include every normal account, rather than relying on a specific username.
+    users.groups.gamemode.members = lib.attrNames (
+      lib.filterAttrs (_: user: user.isNormalUser or false)
+        config.users.users
+    );
 
     # ── Steam ──
     programs.steam = {
@@ -65,7 +71,6 @@
         inhibit_screensaver = 1;
       };
     };
-    users.groups.gamemode.members = [ "solanum" ];
     programs.gamescope.enable = true;
 
     # sched_ext scheduler for latency under load (games + shader compiles + LLMs);

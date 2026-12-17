@@ -12,7 +12,7 @@
         "2001:4860:4860::8888#dns.google"
         "2001:4860:4860::8844#dns.google"
       ];
-      firewall.enable = false;
+      firewall.enable = true;
     };
     systemd.services.NetworkManager-wait-online.enable = false;
     services.resolved.enable = true;
