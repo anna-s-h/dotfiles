@@ -7,5 +7,9 @@
         "wheel"
       ];
     };
+    sops.secrets.github-ssh-private = {
+      owner = "solanum";
+      mode = "0400";
+    };
   };
 }

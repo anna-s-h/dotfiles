@@ -10,6 +10,7 @@
       desktop
       solanum
       nas
+      git-github
 
       foot
       corne

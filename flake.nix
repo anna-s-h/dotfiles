@@ -12,6 +12,7 @@
     disko.url = "github:nix-community/disko";
     nix-strix-halo.url = "github:hellas-ai/nix-strix-halo";
     amethyst.url = "github:ChrisDKN/Amethyst-Mod-Manager";   
+    sops-nix.url = "github:Mic92/sops-nix";
 
     btd700ctl = {
       url = "github:sobalap/btd700ctl";
